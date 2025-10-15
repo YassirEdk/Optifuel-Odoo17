@@ -1,0 +1,155 @@
+<odoo>
+    <data>
+        <record id="fleet_vehicle_kanban_clean_card" model="ir.ui.view">
+            <field name="name">fleet.vehicle.kanban.clean.card</field>
+            <field name="model">fleet.vehicle</field>
+            <field name="inherit_id" ref="fleet.fleet_vehicle_view_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//kanban" position="replace">
+                    <kanban class="o_kanban_example" default_group_by="statut">
+                        <field name="license_plate"/>
+                        <field name="model_id"/>
+                        <field name="driver_id"/>
+                        <field name="solo"/>
+                        <field name="grand_camion"/>
+                        <field name="f_propre"/>
+                        <field name="priver"/>
+                        <field name="pompe"/>
+                        <field name="statut"/>
+                        <field name="weekly_distance"/>
+                        <field name="image_128"/>
+                        <field name="kanban_compartment_data"/>
+
+                        <templates>
+                            <t t-name="kanban-box">
+                                <div class="oe_kanban_global_click o_kanban_record_has_image_fill" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                                    <div style="display: flex; gap: 10px; padding: 10px;">
+                                        <div class="o_kanban_image" style="min-width: 80px; text-align: center;">
+                                            <img t-att-src="kanban_image('fleet.vehicle', 'image_128', record.id.raw_value)" style="height: 80px; width: 80px; object-fit: contain; border-radius: 6px;" t-att-alt="record.license_plate.value"/>
+                                        </div>
+
+                                        <div style="flex: 1; font-size: 13px;">
+                                            <strong style="font-size: 15px; display: block; margin-bottom: 4px;">
+                                                <t t-if="record.license_plate.raw_value">
+                                                    <field name="license_plate"/>
+                                                </t> - <field name="model_id"/>
+                                            </strong>
+
+                                            <div>👤 <strong>Conducteur :</strong> <field name="driver_id"/></div>
+
+                                            <div>🚛 <strong>Solo :</strong>
+                                                <t t-if="record.solo and record.solo.raw_value">
+                                                    <span class="badge bg-success text-white">Oui</span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span class="badge bg-danger text-white">Non</span>
+                                                </t>
+                                            </div>
+
+                                            <div>🚚 <strong>Grand Camion :</strong>
+                                                <t t-if="record.grand_camion and record.grand_camion.raw_value">
+                                                    <span class="badge bg-success text-white">Oui</span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span class="badge bg-danger text-white">Non</span>
+                                                </t>
+                                            </div>
+
+                                            <div>🧼 <strong>Flotte Propre :</strong>
+                                                <t t-if="record.f_propre and record.f_propre.raw_value">
+                                                    <span class="badge bg-success text-white">Oui</span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span class="badge bg-danger text-white">Non</span>
+                                                </t>
+                                            </div>
+
+                                            <div>🔒 <strong>Transport Privé :</strong>
+                                                <t t-if="record.priver and record.priver.raw_value">
+                                                    <span class="badge bg-success text-white">Oui</span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span class="badge bg-danger text-white">Non</span>
+                                                </t>
+                                            </div>
+
+                                            <div>⛽ <strong>Pompe :</strong>
+                                                <t t-if="record.pompe and record.pompe.raw_value">
+                                                    <span class="badge text-white bg-success">✔️ Active</span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span class="badge text-white bg-danger">❌ Non équipée</span>
+                                                </t>
+                                            </div>
+
+                                            <div>⚙️ <strong>Statut :</strong> <field name="statut"/></div>
+
+                                            <div style="margin-top: 4px;">
+                                                📏 <strong>Distance cette semaine :</strong> <field name="weekly_distance"/> km
+                                                <div style="background: #eee; height: 6px; border-radius: 3px; margin-top: 2px;">
+                                                    <div t-att-style="'width: ' + Math.min(100, (record.weekly_distance.raw_value || 0)/5) + '%; background: #28a745; height: 6px; border-radius: 3px;'"/>
+                                                </div>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                                <div>
+                                                    <t t-if="record.statut and record.statut.raw_value == 'selectionner'">
+                                                        <span class="badge bg-danger text-white">Selectionnée</span>
+                                                    </t>
+                                                    <t t-if="record.statut and record.statut.raw_value == 'available'">
+                                                        <span class="badge bg-success text-white">Disponible</span>
+                                                    </t>
+                                                </div>
+                                                <div>
+                                                    <t t-if="record.statut and record.statut.raw_value == 'available'">
+                                                        <button name="action_lock" type="object" class="btn btn-sm btn-outline-success" title="Selectionner">
+                                                            <i class="fa fa-lock"/>
+                                                        </button>
+                                                    </t>
+                                                    <t t-if="record.statut and record.statut.raw_value == 'selectionner'">
+                                                        <button name="action_unlock" type="object" class="btn btn-sm btn-outline-danger" title="Rendre disponible">
+                                                            <i class="fa fa-unlock"/>
+                                                        </button>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <t t-set="compartments" t-value="record.kanban_compartment_data and record.kanban_compartment_data.raw_value or []"/>
+                                    <div t-if="compartments.length" style="padding: 10px; border-top: 1px solid #ddd; background: #f9f9f9;">
+                                        <div style="display: flex; justify-content: center; align-items: flex-end; height: 50px;">
+                                            <t t-foreach="compartments" t-as="compartment">
+                                                <div t-att-style="'flex: 1; margin: 0 2px; background: ' + (compartment.capacity > 0 ? '#4CAF50' : '#ccc') + '; height: ' + (compartment.capacity * 4) + 'px; border-radius: 4px 4px 0 0; position: relative;'">
+                                                    <div style="position: absolute; bottom: -14px; width: 100%; text-align: center; font-size: 10px;">
+                                                        <t t-esc="compartment.capacity"/> t
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+                                        <div style="text-align: center; font-size: 11px; margin-top: 5px; color: #666;">
+                                            Compartiments (capacité)
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </templates>
+                    </kanban>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="action_fleet_vehicle_selected_by_me" model="ir.actions.act_window">
+            <field name="name">Mes camions sélectionnés</field>
+            <field name="res_model">fleet.vehicle</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="views" eval="[
+                (ref('fleet_management.fleet_vehicle_kanban_clean_card'), 'kanban'),
+                (ref('fleet.fleet_vehicle_view_tree'), 'tree'),
+                (ref('fleet.fleet_vehicle_view_form'), 'form')
+            ]"/>
+            <field name="domain">[('statut', '=', 'selectionner'), ('selected_by', '=', uid)]</field>
+            <field name="context">{}</field>
+        </record>
+    </data>
+</odoo>

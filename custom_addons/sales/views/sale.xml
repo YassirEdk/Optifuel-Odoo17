@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <!-- ===========================================================
+         Vue Kanban personnalisée
+    ============================================================ -->
+    <record id="sale_order_kanban_inherit" model="ir.ui.view">
+      <field name="name">sale.order.kanban.inherit</field>
+      <field name="model">sale.order</field>
+      <field name="inherit_id" ref="sale.view_sale_order_kanban"/>
+      <field name="arch" type="xml">
+
+        <!-- Options globales du kanban -->
+        <xpath expr="//kanban" position="attributes">
+          <attribute name="default_group_by">selection_state</attribute>
+          <attribute name="group_create">false</attribute>
+          <attribute name="quick_create">false</attribute>
+        </xpath>
+
+        <!-- Champs à charger -->
+        <xpath expr="//kanban" position="inside">
+          <field name="state"/>
+          <field name="selection_state"/>
+          <field name="name"/>
+          <field name="product_lines_display"/>
+          <field name="product_lines_json"/> <!-- nouveau -->
+          <field name="logistic_parms"/>
+          <field name="order_line"/>
+        </xpath>
+
+        <!-- Carte Kanban complète -->
+        <xpath expr="//t[@t-name='kanban-box']" position="replace">
+          <t t-name="kanban-box">
+            <div class="oe_kanban_card oe_kanban_global_click">
+
+              <!-- Entête -->
+              <div class="o_kanban_record_top mb-3">
+                <div class="mb-1 text-muted">
+                  <i class="fa fa-tag me-1" title="Référence commande"/>
+                  <field name="name"/>
+                </div>
+                <div class="mb-1 text-muted small">
+                  <i class="fa fa-calendar-alt me-1" title="Date de commande"/>
+                  <field name="date_order" widget="date"/>
+                </div>
+              </div>
+
+              <!-- Produits  -->
+              <div class="row mb-2">
+                <div class="col-12">
+                  <i class="fa fa-box text-dark me-2" title="Produits commandés"/>
+                  <small class="text-muted">Produits</small>
+
+                  <!-- on reconstitue la liste depuis product_lines_json -->
+                  <t t-set="prods"
+                     t-value="JSON.parse(record.product_lines_json.raw_value || '[]')"/>
+
+                  <t t-if="prods.length">
+                    <t t-foreach="prods" t-as="p">
+                      <div class="d-flex align-items-center mb-1" style="white-space: nowrap;">
+                        <img
+                          t-att-src="kanban_image('product.product', 'image_128', p.pid)"
+                          alt="Image"
+                          class="rounded me-2"
+                          style="height:40px; width:40px;"
+                        />
+                        <span><t t-esc="p.name"/> (<t t-esc="p.qty"/>)</span>
+                      </div>
+                    </t>
+                  </t>
+                  <t t-else="">
+                    <span class="text-muted">Aucun produit</span>
+                  </t>
+                </div>
+              </div>
+
+              <!--  Paramètres logistiques  -->
+              <t t-set="logistic"
+                 t-value="JSON.parse(record.logistic_parms.raw_value || '{}')"/>
+
+              <div class="row g-2 text-nowrap">
+
+                <!-- Flexibilité -->
+                <div class="col-6 d-flex align-items-center">
+                  <div class="d-flex align-items-center p-2 border rounded bg-light shadow-sm w-100" style="gap: 10px;">
+                    <i class="fa fa-adjust text-info" style="font-size: 1.2rem;" title="Flexibilité"/>
+                    <div>
+                      <small class="text-muted fw-bold">Flexibilité</small>
+                      <div>
+                        <t t-if="logistic.load_flexibility">
+                          <span class="badge bg-success text-white px-3 py-1 rounded-pill">✅ Activée</span>
+                        </t>
+                        <t t-else="">
+                          <span class="badge bg-danger text-white px-3 py-1 rounded-pill">❌ Désactivée</span>
+                        </t>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pompe -->
+                <div class="col-6 d-flex align-items-center">
+                  <div class="d-flex align-items-center p-2 border rounded bg-light shadow-sm w-100" style="gap: 10px;">
+                    <i class="fa fa-tint text-primary" style="font-size: 1.2rem;" title="Pompe"/>
+                    <div>
+                      <small class="text-muted fw-bold">Pompe</small>
+                      <div>
+                        <t t-if="logistic.pref_pompe">
+                          <span class="badge bg-success text-white px-3 py-1 rounded-pill">✅ Activée</span>
+                        </t>
+                        <t t-else="">
+                          <span class="badge bg-danger text-white px-3 py-1 rounded-pill">❌ Désactivée</span>
+                        </t>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SOLO -->
+                <div class="col-6 d-flex align-items-center">
+                  <div class="d-flex align-items-center p-2 border rounded bg-light shadow-sm w-100" style="gap: 10px;">
+                    <i class="fa fa-truck text-success" style="font-size: 1.2rem;" title="SOLO"/>
+                    <div>
+                      <small class="text-muted fw-bold">SOLO</small>
+                      <div>
+                        <t t-if="logistic.solo">
+                          <span class="badge bg-success text-white px-3 py-1 rounded-pill">✅ Activé</span>
+                        </t>
+                        <t t-else="">
+                          <span class="badge bg-danger text-white px-3 py-1 rounded-pill">❌ Désactivé</span>
+                        </t>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Grand Camion -->
+                <div class="col-6 d-flex align-items-center">
+                  <div class="d-flex align-items-center p-2 border rounded bg-light shadow-sm w-100" style="gap: 10px;">
+                    
+                    <!-- Truck Image Icon -->
+                    <img t-att-src="'/sales/static/src/img/1f69b.png'"
+                        alt="Grand Camion"
+                        title="Grand Camion"
+                        style="height: 24px; width: auto; border-radius: 4px;" />
+
+                    <!-- Label & Status -->
+                    <div>
+                      <small class="text-muted fw-bold">Grand Camion</small>
+                      <div>
+                        <t t-if="logistic.grand_camion">
+                          <span class="badge bg-success text-white px-3 py-1 rounded-pill">
+                            ✅ Activé
+                          </span>
+                        </t>
+                        <t t-else="">
+                          <span class="badge bg-danger text-white px-3 py-1 rounded-pill">
+                            ❌ Désactivé
+                          </span>
+                        </t>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+
+                <!-- Flotte Propre -->
+                <div class="col-6 d-flex align-items-center">
+                  <div class="d-flex align-items-center p-2 border rounded bg-light shadow-sm w-100" style="gap: 10px;">
+                    <i class="fa fa-leaf text-success" style="font-size: 1.2rem;" title="Flotte Propre"/>
+                    <div>
+                      <small class="text-muted fw-bold">Flotte Propre</small>
+                      <div>
+                        <t t-if="logistic.f_propre">
+                          <span class="badge bg-success text-white px-3 py-1 rounded-pill">✅ Activée</span>
+                        </t>
+                        <t t-else="">
+                          <span class="badge bg-danger text-white px-3 py-1 rounded-pill">❌ Désactivée</span>
+                        </t>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Flotte Privée -->
+                <div class="col-6 d-flex align-items-center">
+                  <div class="d-flex align-items-center p-2 border rounded bg-light shadow-sm w-100" style="gap: 10px;">
+                    <i class="fa fa-user-secret text-dark" style="font-size: 1.2rem;" title="Flotte Privée"/>
+                    <div>
+                      <small class="text-muted fw-bold">Flotte Privée</small>
+                      <div>
+                        <t t-if="logistic.priver">
+                          <span class="badge bg-success text-white px-3 py-1 rounded-pill">✅ Activée</span>
+                        </t>
+                        <t t-else="">
+                          <span class="badge bg-danger text-white px-3 py-1 rounded-pill">❌ Désactivée</span>
+                        </t>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+
+              </div>
+
+
+              <!--  Pied de carte  -->
+              <div class="o_kanban_record_bottom d-flex justify-content-between align-items-center mt-2">
+                <div>
+                  <t t-if="record.selection_state.raw_value == 'non_selectionner'">
+                    <span class="badge bg-success text-white">Validée</span>
+                  </t>
+                  <t t-if="record.selection_state.raw_value == 'selectionner'">
+                    <span class="badge bg-danger text-white">Selectionnée</span>
+                  </t>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <field name="partner_id"
+                         widget="many2one_avatar"
+                         options="{'display_avatar_name': True}"/>
+                  <t t-if="record.selection_state.raw_value == 'non_selectionner'">
+                    <button name="action_lock" type="object"
+                            class="btn btn-sm btn-outline-danger" title="Selectionner">
+                            <i class="fa fa-lock"/>
+                      
+                    </button>
+                  </t>
+                  <t t-if="record.selection_state.raw_value == 'selectionner'">
+                    <button name="action_unlock" type="object"
+                            class="btn btn-sm btn-outline-success" title="Repousser">
+                      <i class="fa fa-unlock"/>
+                    </button>
+                  </t>
+                </div>
+              </div>
+            </div>
+          </t>
+        </xpath>
+      </field>
+    </record>
+
+    <!-- ===========================================================
+         Action + Menu
+    ============================================================ -->
+    <record id="action_sale_order_locked_and_sale_only" model="ir.actions.act_window">
+      <field name="name">Commandes (Locked &amp; Validées)</field>
+      <field name="res_model">sale.order</field>
+      <field name="view_mode">kanban,tree,form</field>
+      <field name="views" eval="[
+        (ref('sales.sale_order_kanban_inherit'), 'kanban'),
+        (ref('sale.view_order_tree'), 'tree'),
+        (ref('sale.view_order_form'), 'form')
+      ]"/>
+      <field name="domain">[('state', 'in', ['sale', 'selectionner']), ('selected_by', '=', uid)]</field>
+      <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_sale_order_locked_and_sale_only"
+              name="Commandes (Locked &amp; Validées)"
+              parent="sale.sale_order_menu"
+              action="action_sale_order_locked_and_sale_only"
+              sequence="10"/>
+
+    <!-- ===========================================================
+         Héritage Formulaire
+    ============================================================ -->
+    <record id="sale_order_form_inherit" model="ir.ui.view">
+      <field name="name">sale.order.form.inherit</field>
+      <field name="model">sale.order</field>
+      <field name="inherit_id" ref="sale.view_order_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//form" position="inside">
+          <field name="selection_state" invisible="1"/>
+        </xpath>
+        <!-- bouton Selectionner -->
+        <xpath expr="//header//button[@name='action_cancel']" position="after">
+          <button name="action_lock"
+                  type="object"
+                  string="Selectionner"
+                  class="btn btn-primary"
+                  invisible="not (selection_state == 'non_selectionner')"/>
+        </xpath>
+        <!-- bouton Repousser -->
+        <xpath expr="//header" position="inside">
+          <button name="action_unlock"
+                  type="object"
+                  string="Repousser"
+                  class="btn btn-primary"
+                  invisible="not (selection_state == 'selectionner')"/>
+        </xpath>
+      </field>
+    </record>
+
+  </data>
+</odoo>

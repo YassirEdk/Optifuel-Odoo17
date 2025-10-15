@@ -1,0 +1,54 @@
+<odoo>
+    <data>
+
+        <record id="view_affectation_export_historique_tree" model="ir.ui.view">
+            <field name="name">affectation.export.historique.tree</field>
+            <field name="model">affectation.export.historique</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_affectation_export_historique_form" model="ir.ui.view">
+            <field name="name">affectation.export.historique.form</field>
+            <field name="model">affectation.export.historique</field>
+            <field name="arch" type="xml">
+                <form string="Historique Export">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <notebook>
+                            <page string="Commandes JSON">
+                                <field name="export_commandes" widget="text"/>
+                            </page>
+                            <page string="Camions JSON">
+                                <field name="export_camions" widget="text"/>
+                            </page>
+                            <page string="Dépôts JSON">
+                                <field name="export_depots" widget="text"/>
+                            </page>
+                            <page string="Export Complet">
+                                <field name="export_json" widget="text"/>
+                            </page>
+                            <page string="Résultat de l’optimisation">
+                                <field name="result_output" widget="text"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="action_affectation_export_historique" model="ir.actions.act_window">
+            <field name="name">Historique Export</field>
+            <field name="res_model">affectation.export.historique</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+    </data>
+</odoo>

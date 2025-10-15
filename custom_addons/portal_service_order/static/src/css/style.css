@@ -1,0 +1,9 @@
+.service-order-form .form-group {
+    margin-bottom: 1.5rem;
+}
+.service-order-form select[multiple] {
+    height: 100px;
+}
+.service-order-form .alert {
+    margin-bottom: 1rem;
+}

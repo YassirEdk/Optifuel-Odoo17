@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <!-- =================  MENU RACINE  ================= -->
+    <record id="menu_logistique_root" model="ir.ui.menu">
+      <field name="name">Logistique</field>
+      <field name="sequence">30</field>
+    </record>
+
+    <!-- =================  SOUS-MENUS  =================== -->
+    <!-- Commandes & Camions “classiques” -->
+    <menuitem id="menu_logistique_commandes"
+              name="Commandes"
+              parent="menu_logistique_root"
+              action="logistique.action_logistique_commandes"
+              sequence="10"/>
+
+    <menuitem id="menu_logistique_camions"
+              name="Camions"
+              parent="menu_logistique_root"
+              action="logistique.action_logistique_camions"
+              sequence="20"/>
+
+    <!-- =====      DOSSIER  AFFECTATION      ============= -->
+<menuitem id="menu_logistique_affectation"
+          name="Affectation"
+          parent="menu_logistique_root"
+          sequence="30"/>
+
+<!-- commandes sélectionnées -->
+<menuitem id="menu_affectation_commandes_sel"
+          name="Commandes sélectionnées"
+          parent="menu_logistique_affectation"
+          action="logistique.action_affectation_commandes_sel"
+          sequence="10"/>
+
+<!-- camions sélectionnés -->
+<menuitem id="menu_affectation_camions_sel"
+          name="Camions sélectionnés"
+          parent="menu_logistique_affectation"
+          action="logistique.action_affectation_camions_sel"
+          sequence="20"/>
+
+<!-- exporter affectation -->
+<menuitem id="menu_affectation_export"
+          name="Exporter affectation"
+          parent="menu_logistique_affectation"
+          action="logistique.action_wizard_export_affect"
+          sequence="21"/> <!-- just after 20 -->
+
+
+
+
+
+
+    <!-- =================  WIZARD input menu  ================= -->
+     <menuitem id="menu_logistique_export_historique"
+          name="Historique"
+          parent="menu_logistique_root"
+          action="action_affectation_export_historique"
+          sequence="40"/>
+
+           <!-- =================  MENU VOYAGES  ================= -->
+    <menuitem id="menu_logistique_voyages"
+              name="Voyages"
+              parent="menu_logistique_root"
+              action="action_stock_voyage"
+              sequence="50"/>
+
+  </data>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="view_stock_voyage_form_inherit_kilometrage" model="ir.ui.view">
+    <field name="name">stock.voyage.form.kilometrage</field>
+    <field name="model">stock.voyage</field>
+    <field name="inherit_id" ref="stock_livraison.view_stock_voyage_form"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//field[@name='camion_id']" position="after">
+        <field name="kilometrage_total" readonly="1"/>
+      </xpath>
+
+     
+
+    </field>
+  </record>
+</odoo>

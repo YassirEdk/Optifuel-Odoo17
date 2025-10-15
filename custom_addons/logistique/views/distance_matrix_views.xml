@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_akwa_distance_matrix_tree" model="ir.ui.view">
+    <field name="name">distance.matrix.tree</field>
+    <field name="model">distance.matrix</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="origin_warehouse_id"/>
+        <field name="destination_partner_id"/>
+        <field name="distance_km"/>
+        <field name="duration_min"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="action_akwa_distance_matrix" model="ir.actions.act_window">
+    <field name="name">Distances GraphHopper</field>
+    <field name="res_model">distance.matrix</field>
+    <field name="view_mode">tree</field>
+  </record>
+
+  <menuitem id="menu_akwa_distance_matrix"
+            name="Distances"
+            parent="menu_logistique_root"
+            action="action_akwa_distance_matrix"
+            sequence="60"/>
+</odoo>

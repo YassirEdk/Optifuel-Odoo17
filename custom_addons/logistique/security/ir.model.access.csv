@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_affectation_export_wizard,access_affectation_export_wizard,model_affectation_export_wizard,base.group_user,1,1,1,1
+access_affectation_export_historique,access_affectation_export_historique,model_affectation_export_historique,base.group_user,1,1,1,1
+access_affectation_optimisation,access_affectation_optimisation,model_affectation_optimisation,base.group_user,1,1,1,1
+access_distance_matrix_user,distance.matrix user,model_distance_matrix,base.group_user,1,0,0,0
+access_distance_matrix_manager,distance.matrix manager,model_distance_matrix,base.group_erp_manager,1,1,1,1

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fleet_compartment_user,fleet.vehicle.compartment user,model_fleet_vehicle_compartment,base.group_user,1,1,1,0
+access_fleet_compartment_manager,fleet.vehicle.compartment manager,model_fleet_vehicle_compartment,base.group_erp_manager,1,1,1,1
+access_fleet_vehicle_user,fleet.vehicle user,model_fleet_vehicle,base.group_user,1,0,0,0

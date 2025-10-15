@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- === LISTES “CLASSIQUES” =============================== -->
+        <!-- Commandes : toutes -->
+        <record id="action_logistique_commandes" model="ir.actions.act_window">
+            <field name="name">Commandes</field>
+            <field name="res_model">sale.order</field>
+            <field name="view_mode">kanban,tree,form,search</field>
+        </record>
+
+        <!-- Camions : tous -->
+        <record id="action_logistique_camions" model="ir.actions.act_window">
+            <field name="name">Camions</field>
+            <field name="res_model">fleet.vehicle</field>
+            <field name="view_mode">kanban,tree,form,search</field>
+        </record>
+
+        <!-- === AFFECTATION ======================================= -->
+        <!-- Commandes avec state = selectionner -->
+        <record id="action_affectation_commandes_sel" model="ir.actions.act_window">
+            <field name="name">Commandes sélectionnées</field>
+            <field name="res_model">sale.order</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('selection_state', '=', 'selectionner')]</field>
+        </record>
+
+        <!-- Camions avec statut = selectionner -->
+        <record id="action_affectation_camions_sel" model="ir.actions.act_window">
+            <field name="name">Camions sélectionnés</field>
+            <field name="res_model">fleet.vehicle</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('statut', '=', 'selectionner')]</field>
+        </record>
+
+        <!-- Wizard : exporter l’affectation -->
+        <!-- Action (wizard) : doit exister AVANT le menu -->
+<record id="action_wizard_export_affect" model="ir.actions.act_window">
+  <field name="name">Exporter affectation</field>
+  <field name="res_model">affectation.export.wizard</field>
+  <field name="view_mode">form</field>
+  <field name="target">new</field>
+  <field name="context">{'pre_fill_selected': True}</field>
+</record>
+    <!-- =================  ACTION HISTORIQUE EXPORT  ================= -->
+ <record id="action_affectation_export_historique" model="ir.actions.act_window">
+      <field name="name">Historique des Exports</field>
+      <field name="res_model">affectation.export.historique</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p>Affiche tous les exports JSON réalisés via le module d'affectation logistique.</p>
+      </field>
+    </record>
+
+
+
+<!--voyage-->
+ <record id="action_stock_voyage" model="ir.actions.act_window">
+      <field name="name">Voyages</field>
+      <field name="res_model">stock.voyage</field>
+      <field name="view_mode">tree,form</field>
+      <field name="type">ir.actions.act_window</field>
+    </record>
+    </data>
+</odoo>

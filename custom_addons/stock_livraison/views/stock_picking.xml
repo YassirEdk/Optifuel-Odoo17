@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <!-- Héritage de la vue stock.picking pour afficher le champ camion_name -->
+  <record id="view_picking_form_inherit_camion_name" model="ir.ui.view">
+    <field name="name">stock.picking.form.inherit.camion_name</field>
+    <field name="model">stock.picking</field>
+    <field name="inherit_id" ref="stock.view_picking_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='partner_id']" position="after">
+        <field name="camion_name" readonly="1"/>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Héritage de la vue tree stock.move.line pour afficher le champ compartiment_index -->
+  <record id="view_picking_form_inherit_compartiment" model="ir.ui.view">
+    <field name="name">stock.picking.form.inherit.compartiment</field>
+    <field name="model">stock.picking</field>
+    <field name="inherit_id" ref="stock.view_picking_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom_qty']" position="after">
+        <field name="compartiment_index"/>
+         <!-- <field name="qty_delivered_real" string="Livré réel"/> -->
+      </xpath>
+    </field>
+  </record>
+</odoo>

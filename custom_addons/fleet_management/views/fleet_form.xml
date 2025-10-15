@@ -1,0 +1,71 @@
+<odoo>
+    <data>
+        <record id="fleet_vehicle_form_inherit_page" model="ir.ui.view">
+            <field name="name">fleet.vehicle.form.inherit.camion</field>
+            <field name="model">fleet.vehicle</field>
+            <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//notebook/page[1]" position="before">
+                    <page string="Camion Paramètres">
+                        <group>
+                            <!-- <field name="truck_type"/> -->
+                            <field name="max_capacity"/>
+                            <field name="odometer"/>
+                            <field name="statut"/>
+                            <field name="solo"/>
+                            <field name="grand_camion" />
+                            <field name="f_propre" />
+                            <field name="priver" />
+                            <field name="pompe"/>
+                            <field name="weekly_distance"/>
+                            <field name="depot_id"/>
+
+                        </group>
+                    </page>
+                </xpath>
+
+
+                <!-- COMMMMPAAAARTIMENTTTTT -->
+                <xpath expr="//notebook/page[2]" position="after">
+                    <page string="Compartiments">
+                        <field name="compartment_ids" mode="tree,form" context="{'default_vehicle_id': active_id}">
+
+                            <!-- LISTE -->
+                            <tree editable="bottom">
+                                <field name="id" string="C-ID" readonly="1" style="width:60px"/>
+                                <field name="vehicle_id" string="Camion" readonly="1" options="{'no_open': True}" style="width:35%%"/>
+                                <field name="sequence" string="N°" readonly="1" style="width:50px"/>
+                                <field name="capacity" string="Capacité (m³)"/>
+                            </tree>
+
+                            <!-- FORM -->
+                            <form>
+                                <group>
+                                    <field name="sequence" string="N°"/>
+                                    <field name="capacity"/>
+                                </group>
+                            </form>
+
+                        </field>
+                    </page>
+                </xpath>
+
+                <!-- ✅ Insert header BEFORE the sheet -->
+                <xpath expr="//form/sheet" position="before">
+                    <header>
+                        <button name="action_unlock" type="object" string="Repousser" class="btn btn-primary" invisible="statut != 'selectionner'"/>
+
+                        <button name="action_lock" type="object" string="Selectionner" class="btn btn-primary" invisible="statut != 'available'"/>
+                    </header>
+                </xpath>
+
+                <!-- ✅ Add the field so Odoo can use it in conditions -->
+                <xpath expr="//form/sheet" position="inside">
+                    <field name="statut" invisible="1"/>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

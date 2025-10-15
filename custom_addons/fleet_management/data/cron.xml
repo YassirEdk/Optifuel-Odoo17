@@ -1,0 +1,15 @@
+<odoo>
+  <data noupdate="1">
+    <record id="ir_cron_reset_weekly_distance" model="ir.cron">
+      <field name="name">Reset Weekly Distance</field>
+      <field name="model_id" ref="fleet.model_fleet_vehicle"/>
+      <field name="state">code</field>
+      <field name="code">model.reset_weekly_distance_cron()</field>
+      <field name="interval_number">1</field>
+      <field name="interval_type">weeks</field>
+      <field name="numbercall">-1</field>
+      <field name="doall" eval="False"/>
+      <field name="active" eval="True"/>
+    </record>
+  </data>
+</odoo>

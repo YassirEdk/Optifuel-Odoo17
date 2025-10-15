@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+<!-- 1. Ajout des champs flex dans le tree de order_line -->
+    <record id="view_order_form_inherit" model="ir.ui.view">
+      <field name="name">sale.order.form.inherit</field>
+      <field name="model">sale.order</field>
+      <field name="inherit_id" ref="sale.view_order_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='order_line']/tree/field[@name='product_uom_qty']" position="after">
+          <field name="logistic_flex_display" align="center"/>
+          <!-- <field name="flex_readonly" invisible="1"/> -->
+          <field name="flexibility_min" widget="numeric_step"
+                 attrs="{'readonly': [('flex_readonly', '=', True)]}"/>
+          <field name="flexibility_max" widget="numeric_step"
+                 attrs="{'readonly': [('flex_readonly', '=', True)]}"/>
+        </xpath>
+      </field>
+    </record>
+ </data>
+</odoo>

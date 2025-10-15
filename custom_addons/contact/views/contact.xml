@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Ajout des champs Latitude & Longitude sous le champ Tax ID -->
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="partner_latitude"/>
+                <field name="partner_longitude"/>
+                <field name="role"/>
+            </xpath>
+
+            <!-- Déplacement de Capacité Max de Stock sous Étiquettes -->
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="group_ids" widget="many2many_tags"/>
+            </xpath>
+
+            <!-- Ajout d'une nouvelle page Stock Information -->
+            <xpath expr="//page[@name='sales_purchases']" position="after">
+                <page name="stock_information" string="Stock Information">
+                    <group name="container_row_stock">
+                        <group string="Stock Details" name="stock" priority="1">
+                            <field name="stock_capacity_max" groups="contact.group_station_service,contact.group_admin"/>
+                            <field name="stock_current" readonly="1"/>
+                            <field name="stock_critical_level"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+            <!-- Ajout d'une nouvelle page Transportation -->
+            <xpath expr="//page[@name='sales_purchases']" position="after">
+                <page name="transportation" string="Transportation" groups="contact.group_logistics,contact.group_admin">
+                    <group name="container_row_transport">
+                        <group string="Transport Details" name="transport" priority="1">
+                            <!-- <field name="type_de_transport"/> -->
+                            <field name="prefere_pompe"/>
+                            <field name="load_flexibility"/>
+                            <field name="solo"/>
+                            <field name="grand_camion"/>
+                            <field name="priver"/>
+                            <field name="f_propre"/>
+
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

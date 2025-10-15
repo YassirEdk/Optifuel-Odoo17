@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_affect_export_tree" model="ir.ui.view">
+    <field name="name">affectation.export.wizard.tree</field>
+    <field name="model">affectation.export.wizard</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="order_ids"/>
+        <field name="vehicle_ids"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_affect_export_form" model="ir.ui.view">
+    <field name="name">affectation.export.wizard.form</field>
+    <field name="model">affectation.export.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Exporter Affectation">
+        <group>
+        <field name="date_voyage_fectif"/>
+        </group>
+        <notebook>
+          <page string="Commandes">
+            <field name="order_ids" nolabel="1" widget="one2many"/>
+          </page>
+          <page string="Camions">
+            <field name="vehicle_ids" nolabel="1" widget="one2many">
+              <tree>
+                <field name="name"/>
+                <field name="license_plate"/>
+                <field name="driver_id" string="Conducteur"/>
+                <!-- <field name="capacity" string="Capacité"/> -->
+              </tree>
+            </field>
+          </page>
+          </notebook>
+        <footer>
+          <button name="action_export_json" type="object" string="Exporter" class="btn-primary"/>
+          <button name="unlink" type="object" string="Supprimer" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+ <record id="view_affect_export_wizard" model="ir.ui.view">
+  <field name="name">affectation.export.wizard.form</field>
+  <field name="model">affectation.export.wizard</field>
+  <field name="arch" type="xml">
+    <form string="Exporter l’affectation">
+      <group>
+        <field name="order_ids" widget="many2many_tags"/>
+        <field name="vehicle_ids" widget="many2many_tags"/>
+      </group>
+      <footer>
+        <button name="action_export_json" type="object" string="Exporter JSON" class="btn-primary"/>
+        <button special="cancel" string="Annuler" class="btn-secondary"/>
+      </footer>
+    </form>
+  </field>
+</record>
+
+</odoo>
