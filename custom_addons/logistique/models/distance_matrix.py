@@ -1,8 +1,13 @@
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 import requests
 import logging
 
 _logger = logging.getLogger(__name__)
+
+# Clé API GraphHopper : un paramètre système, jamais dans le code
+# (Paramètres > Technique > Paramètres système, en mode développeur).
+GRAPHHOPPER_KEY_PARAM = 'logistique.graphhopper_api_key'
 
 class DistanceMatrix(models.Model):
     _name = 'distance.matrix'
@@ -40,6 +45,13 @@ class DistanceMatrix(models.Model):
         if not all([lat1, lon1, lat2, lon2]):
             raise ValueError("Coordonnées manquantes pour le dépôt ou le client.")
 
+        api_key = self.env['ir.config_parameter'].sudo().get_param(GRAPHHOPPER_KEY_PARAM)
+        if not api_key:
+            raise UserError(
+                "Clé API GraphHopper manquante : renseignez le paramètre système "
+                f"« {GRAPHHOPPER_KEY_PARAM} » (Paramètres > Technique > Paramètres système)."
+            )
+
         try:
             url = "https://graphhopper.com/api/1/route"
             params = {
@@ -47,7 +59,7 @@ class DistanceMatrix(models.Model):
                 "vehicle": "car",
                 "locale": "fr",
                 "calc_points": "false",
-                "key": "<removed>"
+                "key": api_key
             }
             response = requests.get(url, params=params)
             response.raise_for_status()
